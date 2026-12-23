@@ -46,8 +46,10 @@ svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 </head>
 <body>
 <main id="app"></main>
+<script src="audio.js"></script>
 <script>
 "use strict";
+window.AUDIO_DATA=AUDIO;
 /* ---------- Trazos (coordenadas de 0 a 100 dentro de cada letra) ---------- */
 const L=(...n)=>{const p=[];for(let i=0;i<n.length;i+=2)p.push([n[i],n[i+1]]);return p};
 const O=(cx,cy,rx,ry)=>Array.from({length:33},(_,i)=>{const a=-Math.PI/2-i*Math.PI/16;return[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
@@ -137,13 +139,29 @@ const save=()=>{try{localStorage.setItem('trazo',JSON.stringify(st))}catch{}};
 const app=document.getElementById('app');
 const theme=()=>{document.documentElement.dataset.theme=st.theme};
 const label=k=>k.replace('w:','');
-function speak(text){
- if(!window.speechSynthesis)return;
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';u.rate=.8;
- const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));if(v)u.voice=v;
- speechSynthesis.speak(u);
+/* ---------- Audio: grabaciones incluidas y avisos de acierto o error ---------- */
+let ac,source;const buffers={};
+function audio(){
+ if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();if(navigator.audioSession)navigator.audioSession.type='playback'}
+ if(ac.state!='running')ac.resume();
+ return ac;
 }
+addEventListener('pointerdown',audio,true);
+async function speak(text,delay=0){
+ const c=audio(),data=window.AUDIO_DATA[text];if(!data)return;
+ const when=c.currentTime+delay;
+ buffers[text]=buffers[text]||await c.decodeAudioData(Uint8Array.from(atob(data),x=>x.charCodeAt(0)).buffer);
+ try{source&&source.stop()}catch{}
+ source=c.createBufferSource();source.buffer=buffers[text];source.connect(c.destination);source.start(Math.max(when,c.currentTime));
+}
+function tone(freq,start,dur,type='sine',vol=.18){
+ const c=audio(),o=c.createOscillator(),g=c.createGain(),t=c.currentTime+start;
+ o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+ o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+dur);
+}
+const soundStroke=()=>tone(880,0,.09);
+const soundOk=()=>{tone(660,0,.12);tone(880,.09,.12);tone(1320,.18,.22)};
+const soundBad=()=>{tone(220,0,.14,'square',.08);tone(165,.14,.2,'square',.08)};
 const unlocked=i=>{
  if(st.free||i==0)return true;
  if(lessons[i].s==6)return lessons.slice(0,i).every((_,j)=>st.stars[j]);
@@ -227,14 +245,14 @@ function practice(){
  svg.onpointerup=()=>{
   if(!pts)return;const p=pts;pts=null;
   if(p.length<2){ink.innerHTML='';return}
-  if(matches(p,target[n],S.step)){ink.innerHTML='';n++;misses=0;msg.textContent='';draw();if(n==target.length)complete()}
-  else{misses++;S.errors++;ink.innerHTML=path(p,'wrong');msg.textContent='Intente de nuevo: revise el inicio y la dirección.';draw();timer=setTimeout(()=>ink.innerHTML='',500)}
+  if(matches(p,target[n],S.step)){ink.innerHTML='';n++;misses=0;msg.textContent='';draw();if(n==target.length)complete();else soundStroke()}
+  else{soundBad();misses++;S.errors++;ink.innerHTML=path(p,'wrong');msg.textContent='Intente de nuevo: revise el inicio y la dirección.';draw();timer=setTimeout(()=>ink.innerHTML='',500)}
  };
  function complete(){
   finished=true;
   const lastChar=S.char==chars.length-1;
   msg.textContent='¡Correcto!';
-  speak(lastChar?m.say:ch);
+  soundOk();speak(lastChar?m.say:ch,.45);
   if(S.step==2&&lastChar)$('.big').textContent=word;
   $('#next').innerHTML='<button class="go" id="go">Continuar</button>';
   $('#go').onclick=advance;
