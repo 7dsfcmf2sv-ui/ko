@@ -1,5 +1,5 @@
-const C='trazo-v2';
-const F=['./','index.html','audio.js','manifest.webmanifest','icono-180.png','icono-512.png'];
+const C='trazo-v3';
+const F=['./','index.html','audio.js','manifest.webmanifest','logo-180.png','logo-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F)))});
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 /* primero la red, para recibir actualizaciones; sin conexión, la copia guardada */

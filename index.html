@@ -6,16 +6,17 @@
 <title>Trazo Hangul</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Trazo Hangul">
+<meta name="theme-color" content="#0b0c0e">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="apple-touch-icon" href="logo-180.png">
 <style>
-:root{--bg:#fff8f0;--card:#fff;--tx:#231942;--mu:#6b6285;--line:#eadff2;--pink:#ff2e88;--or:#ff8a00;--teal:#00b8a9;--vio:#7b2ff7;--ok:#12b76a;--bad:#f04438}
-[data-theme=dark]{--bg:#140f24;--card:#221a3a;--tx:#f6f2ff;--mu:#b3a9d1;--line:#3a2f5c}
+:root{--bg:#f3f4f6;--card:#fff;--tx:#101214;--mu:#5d636b;--line:#dcdfe3;--red:#c60c30;--blue:#0a4aa6;--ok:#0a7d4f}
+[data-theme=dark]{--bg:#0b0c0e;--card:#1a1d20;--tx:#f5f6f7;--mu:#a6adb5;--line:#33383e;--red:#ff4d67;--blue:#5b9bff;--ok:#3ccf8e}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);font:16px/1.4 -apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
 main{max-width:520px;margin:auto;padding:calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 24px)}
 header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
-h1{font-size:26px;flex:1;background:linear-gradient(90deg,var(--pink),var(--or));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:26px;flex:1}h1 img{width:38px;height:38px;border-radius:9px;vertical-align:-10px;margin-right:8px}
 h2{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu);margin:22px 0 8px}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .chip{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600}
@@ -24,24 +25,31 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .row{display:flex;justify-content:space-between;font-weight:700}
 .tiles{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .tile{min-width:42px;padding:5px 8px;border-radius:10px;background:color-mix(in srgb,var(--c) 18%,transparent);font-size:21px;text-align:center}
-.star{color:var(--or)}
+.star{color:var(--red)}
 .bars{display:flex;gap:8px;flex:1}
 .bars i{flex:1;height:10px;border-radius:9px;background:var(--line)}
-.bars i.on{background:linear-gradient(90deg,var(--pink),var(--vio))}
+.bars i.on{background:var(--red)}
 .info{display:flex;align-items:center;gap:14px;min-height:92px}
-.big{font-size:44px;min-width:84px;padding:8px 10px;text-align:center;border-radius:18px;border:3px solid var(--vio);background:var(--card)}
+.big{font-size:44px;min-width:84px;padding:8px 10px;text-align:center;border-radius:18px;border:3px solid var(--blue);background:var(--card)}
 .info b{font-size:22px;display:block}.info span{color:var(--mu);font-size:14px}
 svg{display:block;width:100%;aspect-ratio:1;max-height:52vh;background:var(--card);border:3px solid var(--line);border-radius:24px;touch-action:none;margin:12px 0}
 svg path{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .guide{stroke:var(--mu);opacity:.3;stroke-width:6}
-.done{stroke:var(--teal);stroke-width:6}
-.ink{stroke:var(--vio);stroke-width:5}
-.wrong{stroke:var(--bad);stroke-width:5;opacity:.7}
-.demo{stroke:var(--pink);stroke-width:6}
+.done{stroke:var(--tx);stroke-width:6}
+.ink{stroke:var(--blue);stroke-width:5}
+.wrong{stroke:var(--red);stroke-width:5;opacity:.7}
+.demo{stroke:var(--red);stroke-width:6}
 .msg{text-align:center;min-height:24px;font-weight:700}
 .tools{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
-.go{display:block;width:100%;margin-top:12px;padding:15px;border-radius:99px;font-weight:800;color:#fff;background:linear-gradient(90deg,var(--pink),var(--vio))}
+.go{display:block;width:100%;margin-top:12px;padding:15px;border-radius:99px;font-weight:800;color:#fff;background:var(--red)}
 .center{text-align:center}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left}
+.item .k{font-size:24px;min-width:64px}.item span{flex:1;color:var(--mu);font-size:14px}.item em{font-style:normal;font-size:12px;font-weight:700}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0;-webkit-user-select:text;user-select:text}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:2px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px)}
+nav button{flex:1;padding:6px;font-size:12px;font-weight:700;color:var(--mu)}nav button b{display:block;font-size:20px}nav button.on{color:var(--red)}
+.tabbed{padding-bottom:calc(env(safe-area-inset-bottom) + 90px)}
 </style>
 </head>
 <body>
@@ -124,17 +132,30 @@ const add=(k,rom,tip,say)=>info[k]={rom,tip,say:say||k};
 .forEach(([k,r,t])=>info['w:'+k]={rom:r,tip:t,say:k});
 const W=s=>s.split(' ').map(x=>'w:'+x), J=s=>[...s];
 const stages=[
-['1. Vocales básicas','#ff2e88',[J('ㅏㅓㅗ'),J('ㅜㅡㅣ'),J('ㅑㅕ'),J('ㅛㅠ')]],
-['2. Consonantes simples','#ff8a00',[J('ㄱㄴㄷ'),J('ㄹㅁㅂ'),J('ㅅㅇ'),J('ㅈㅎ')]],
-['3. Consonantes aspiradas','#f5b800',[J('ㅋㅌ'),J('ㅍㅊ')]],
-['4. Consonantes dobles','#00b8a9',[J('ㄲㄸㅃ'),J('ㅆㅉ')]],
-['5. Vocales compuestas','#1e90ff',[J('ㅐㅔ'),J('ㅒㅖ'),J('ㅘㅙㅚ'),J('ㅝㅞㅟ'),J('ㅢ')]],
-['6. Sílabas y consonante final','#7b2ff7',[J('가너도무'),J('비소주하'),J('간물밤집'),J('책공옷꽃')]],
-['7. Primeras palabras','#12b76a',[W('나 우리 아이'),W('어머니 아버지'),W('나무 바다 우유'),W('커피 고기'),W('물 밥 집'),W('책 손 사람'),W('친구 이름'),W('오늘 내일'),W('네 안녕하세요 감사합니다')]]];
+['1. Vocales básicas','var(--red)',[J('ㅏㅓㅗ'),J('ㅜㅡㅣ'),J('ㅑㅕ'),J('ㅛㅠ')]],
+['2. Consonantes simples','var(--blue)',[J('ㄱㄴㄷ'),J('ㄹㅁㅂ'),J('ㅅㅇ'),J('ㅈㅎ')]],
+['3. Consonantes aspiradas','var(--red)',[J('ㅋㅌ'),J('ㅍㅊ')]],
+['4. Consonantes dobles','var(--blue)',[J('ㄲㄸㅃ'),J('ㅆㅉ')]],
+['5. Vocales compuestas','var(--red)',[J('ㅐㅔ'),J('ㅒㅖ'),J('ㅘㅙㅚ'),J('ㅝㅞㅟ'),J('ㅢ')]],
+['6. Sílabas y consonante final','var(--blue)',[J('가너도무'),J('비소주하'),J('간물밤집'),J('책공옷꽃')]],
+['7. Primeras palabras','var(--red)',[W('나 우리 아이'),W('어머니 아버지'),W('나무 바다 우유'),W('커피 고기'),W('물 밥 집'),W('책 손 사람'),W('친구 이름'),W('오늘 내일'),W('네 안녕하세요 감사합니다')]]];
 const lessons=stages.flatMap(([name,color,ls],s)=>ls.map(items=>({name,color,items,s})));
 /* ---------- Estado ---------- */
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const load=()=>{try{return JSON.parse(localStorage.getItem('trazo'))||{}}catch{return{}}};
-const st=Object.assign({stars:{},free:false,theme:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'},load());
+/* valida lo guardado o importado antes de usarlo */
+function clean(o){
+ const r={stars:{},cards:{},notes:{},free:!!o.free,voice:o.voice=='app'?'app':'device',theme:o.theme=='dark'||o.theme=='light'?o.theme:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')};
+ for(const[k,v]of Object.entries(o.stars||{}))if(lessons[k])r.stars[k]=Math.min(3,Math.max(0,v|0));
+ const date=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
+ for(const[k,c]of Object.entries(o.cards||{}))if(Object.hasOwn(info,k)&&c)r.cards[k]={box:Math.min(5,Math.max(0,c.box|0)),due:date(c.due)||day(),learned:date(c.learned),failDay:date(c.failDay),fails:Math.max(0,c.fails|0)};
+ for(const[k,v]of Object.entries(o.notes||{}))if(Object.hasOwn(info,k))r.notes[k]=String(v).slice(0,500);
+ return r;
+}
+const newCard=()=>({box:0,due:day(),learned:day(),failDay:'',fails:0});
+const st=clean(load());
+/* lecciones completadas en la primera entrega: pasan al repaso */
+lessons.forEach((l,i)=>{if(st.stars[i])l.items.forEach(k=>st.cards[k]=st.cards[k]||newCard())});
 const save=()=>{try{localStorage.setItem('trazo',JSON.stringify(st))}catch{}};
 const app=document.getElementById('app');
 const theme=()=>{document.documentElement.dataset.theme=st.theme};
@@ -147,7 +168,15 @@ function audio(){
  return ac;
 }
 addEventListener('pointerdown',audio,true);
+const koVoice=()=>window.speechSynthesis&&speechSynthesis.getVoices().find(v=>v.lang.startsWith('ko'));
+if(window.speechSynthesis)speechSynthesis.getVoices();
 async function speak(text,delay=0){
+ const v=st.voice=='device'&&koVoice();
+ if(v){
+  clearTimeout(speak.t);speechSynthesis.cancel();
+  speak.t=setTimeout(()=>{const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.7;speechSynthesis.speak(u)},delay*1000);
+  return;
+ }
  const c=audio(),data=window.AUDIO_DATA[text];if(!data)return;
  const when=c.currentTime+delay;
  buffers[text]=buffers[text]||await c.decodeAudioData(Uint8Array.from(atob(data),x=>x.charCodeAt(0)).buffer);
@@ -167,26 +196,110 @@ const unlocked=i=>{
  if(lessons[i].s==6)return lessons.slice(0,i).every((_,j)=>st.stars[j]);
  return!!st.stars[i-1];
 };
+/* ---------- Navegación ---------- */
+let S,timer,tab='home';
+const $$=q=>app.querySelectorAll(q),q1=q=>app.querySelector(q);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const dueKeys=()=>Object.keys(st.cards).filter(k=>info[k]&&st.cards[k].due<=day());
+function page(title,body){
+ theme();clearTimeout(timer);app.className='tabbed';
+ const n=dueKeys().length;
+ app.innerHTML=`<header><h1><img src="logo-180.png" alt="">${title}</h1><button class="chip" id="th" aria-label="Cambiar tema">${st.theme=='dark'?'☀️':'🌙'}</button></header>${body}
+ <nav>${[['home','⌂','Inicio'],['review','↻',`Repasar${n?` (${n})`:''}`],['list','☰','Lista'],['settings','⚙','Ajustes']].map(([t,i,l])=>`<button data-tab="${t}" class="${tab==t?'on':''}"><b>${i}</b>${l}</button>`).join('')}</nav>`;
+ q1('#th').onclick=()=>{st.theme=st.theme=='dark'?'light':'dark';save();show()};
+ $$('nav button').forEach(x=>x.onclick=()=>{tab=x.dataset.tab;scrollTo(0,0);show()});
+}
+const show=()=>({home,review,list,settings})[tab]();
 /* ---------- Inicio ---------- */
 function home(){
- theme();clearTimeout(timer);
- let h=`<header><h1>Trazo Hangul</h1><button class="chip" id="th" aria-label="Cambiar tema">${st.theme=='dark'?'☀️ Claro':'🌙 Oscuro'}</button></header>
- <button class="chip" id="free">${st.free?'🔓 Todo desbloqueado':'🔒 Avance en orden'}</button>`;
- let last=-1;
+ let h='',last=-1;
  lessons.forEach((l,i)=>{
   if(l.s!=last){h+=`<h2>${l.name}</h2>`;last=l.s}
   const n=st.stars[i]||0;
   h+=`<button class="lesson" style="--c:${l.color}" data-i="${i}" ${unlocked(i)?'':'disabled'}><div class="row"><span>Lección ${i+1}</span><span class="star">${'★'.repeat(n)+'☆'.repeat(3-n)}</span></div><div class="tiles">${l.items.map(k=>`<span class="tile">${label(k)}</span>`).join('')}</div></button>`;
  });
- app.innerHTML=h;
- app.querySelector('#th').onclick=()=>{st.theme=st.theme=='dark'?'light':'dark';save();home()};
- app.querySelector('#free').onclick=()=>{st.free=!st.free;save();home()};
- app.querySelectorAll('.lesson').forEach(b=>b.onclick=()=>start(+b.dataset.i));
+ page('Trazo Hangul',h);
+ $$('.lesson').forEach(x=>x.onclick=()=>start(+x.dataset.i));
+}
+/* ---------- Repaso ---------- */
+const type=k=>k.startsWith('w:')?'w':C[k]||V[k]||H[k]||MIX[k]?'l':'s';
+function sets(){
+ const keys=Object.keys(st.cards).filter(k=>info[k]),c=st.cards;
+ return[['Fallos de hoy',keys.filter(k=>c[k].failDay==day())],
+  ['Aprendidas recientemente',keys.filter(k=>c[k].learned>=day(-6))],
+  ['Palabras y letras débiles',keys.filter(k=>c[k].fails>=2&&c[k].box<3).sort((a,b)=>c[b].fails-c[a].fails)]];
+}
+function review(){
+ const due=dueKeys(),all=sets();
+ page('Repasar',`<div class="card center"><div style="font-size:34px;font-weight:800">${due.length}</div>pendientes hoy<button class="go" id="due" ${due.length?'':'disabled style="opacity:.4"'}>Repasar pendientes</button></div>
+ <h2>Conjuntos de repaso</h2>${all.map(([n,k],i)=>`<button class="card item" data-set="${i}" ${k.length?'':'disabled style="opacity:.5"'}><b style="flex:1">${n}</b><em>${k.length}</em></button>`).join('')}
+ <h2>Repaso personalizado</h2><div class="card"><select id="ty"><option value="">Todo lo aprendido</option><option value="l">Solo letras</option><option value="s">Solo sílabas</option><option value="w">Solo palabras</option></select><select id="num"><option value="5">5 tarjetas</option><option value="10" selected>10 tarjetas</option><option value="20">20 tarjetas</option><option value="999">Todas</option></select><button class="go" id="custom">Comenzar</button><p class="msg" id="msg"></p></div>`);
+ q1('#due').onclick=()=>startReview(due);
+ $$('[data-set]').forEach(x=>x.onclick=()=>startReview(all[x.dataset.set][1]));
+ q1('#custom').onclick=()=>{
+  const t=q1('#ty').value,k=Object.keys(st.cards).filter(k=>info[k]&&(!t||type(k)==t));
+  if(!k.length){q1('#msg').textContent='Aún no hay tarjetas de ese tipo. Complete una lección.';return}
+  startReview(shuffle(k).slice(0,+q1('#num').value));
+ };
+}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+/* ---------- Lista ---------- */
+const status=k=>!st.cards[k]?'new':st.cards[k].box>=4?'ok':'rev';
+const NAMES={new:'Sin aprender',rev:'En repaso',ok:'Dominada'},COLORS={new:'var(--mu)',rev:'var(--blue)',ok:'var(--ok)'};
+let filters={q:'',type:'',status:''};
+function list(){
+ page('Lista',`<input id="q" type="search" placeholder="Buscar: hangul, romanización o significado" value="${esc(filters.q)}">
+ <div style="display:flex;gap:8px"><select id="ty"><option value="">Todo</option><option value="l">Letras</option><option value="s">Sílabas</option><option value="w">Palabras</option></select><select id="es"><option value="">Cualquier estado</option><option value="new">Sin aprender</option><option value="rev">En repaso</option><option value="ok">Dominadas</option></select></div><div id="res"></div>`);
+ q1('#ty').value=filters.type;q1('#es').value=filters.status;
+ const paint=()=>{
+  const n=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC'),q=n(filters.q.trim());
+  const keys=Object.keys(info).filter(k=>(!filters.type||type(k)==filters.type)&&(!filters.status||status(k)==filters.status)&&(!q||[label(k),info[k].rom,info[k].tip].some(t=>n(t).includes(q))));
+  q1('#res').innerHTML=`<h2>${keys.length} resultados</h2>`+keys.map(k=>`<button class="card item" data-k="${k}"><b class="k">${label(k)}</b><span>${info[k].rom}<br>${info[k].tip}</span><em style="color:${COLORS[status(k)]}">${NAMES[status(k)]}${st.notes[k]?' 📝':''}</em></button>`).join('');
+  $$('[data-k]').forEach(x=>x.onclick=()=>detail(x.dataset.k));
+ };
+ q1('#q').oninput=e=>{filters.q=e.target.value;paint()};
+ q1('#ty').onchange=e=>{filters.type=e.target.value;paint()};
+ q1('#es').onchange=e=>{filters.status=e.target.value;paint()};
+ paint();
+}
+function detail(k){
+ const m=info[k];scrollTo(0,0);
+ page('Detalle',`<div class="card center"><div style="font-size:64px">${label(k)}</div><b>${m.rom}</b><p>${m.tip}</p><div class="tools"><button class="chip" id="say">🔊 Escuchar</button><button class="chip" id="pr">✍️ Practicar</button></div></div>
+ <h2>Mis notas</h2><textarea id="note" rows="4" maxlength="500" placeholder="Escriba aquí su nota"></textarea><button class="go" id="back">Volver a la lista</button>`);
+ const note=q1('#note');note.value=st.notes[k]||'';
+ note.oninput=()=>{if(note.value)st.notes[k]=note.value;else delete st.notes[k];save()};
+ q1('#say').onclick=()=>speak(m.say);
+ q1('#pr').onclick=()=>begin({items:[k],free:true,step:0});
+ q1('#back').onclick=list;
+}
+/* ---------- Ajustes y respaldo ---------- */
+function settings(){
+ page('Ajustes',`<h2>Lecciones</h2><button class="chip" id="free">${st.free?'🔓 Todo desbloqueado':'🔒 Avance en orden'}</button>
+ <h2>Voz</h2><div class="card"><select id="vo"><option value="device">Voz coreana del dispositivo</option><option value="app">Voz incluida en la aplicación</option></select><p id="vm" style="color:var(--mu);font-size:14px"></p><button class="chip" id="test">🔊 Probar: 아, 어, 오</button></div>
+ <h2>Respaldo del progreso</h2><div class="card"><button class="chip" id="exp">Exportar</button><textarea id="data" rows="4" placeholder="Pegue aquí el código para importar"></textarea><button class="chip" id="imp">Importar</button><p class="msg" id="msg"></p></div>`);
+ const vo=q1('#vo'),info_=()=>q1('#vm').textContent=st.voice=='device'&&!koVoice()?'No se detecta voz coreana; se usa la incluida.':'';
+ vo.value=st.voice;info_();
+ vo.onchange=()=>{st.voice=vo.value;save();info_()};
+ q1('#test').onclick=()=>['아','어','오'].forEach((t,i)=>setTimeout(()=>speak(t),i*1300));
+ q1('#free').onclick=()=>{st.free=!st.free;save();settings()};
+ q1('#exp').onclick=async()=>{
+  const box=q1('#data');box.value=JSON.stringify(st);box.select();
+  try{await navigator.clipboard.writeText(box.value);q1('#msg').textContent='Código copiado. Guárdelo en Notas.'}
+  catch{q1('#msg').textContent='Seleccione el código, cópielo y guárdelo.'}
+ };
+ q1('#imp').onclick=()=>{
+  try{
+   const o=JSON.parse(q1('#data').value);if(!o||!o.stars)throw 0;
+   if(!confirm('Se reemplazará el progreso de este dispositivo. ¿Continuar?'))return;
+   Object.assign(st,clean(o));save();theme();q1('#msg').textContent='Progreso importado.';
+  }catch{q1('#msg').textContent='El código no es válido.'}
+ };
 }
 /* ---------- Práctica ---------- */
 const STEPS=['Copiar','Con poca ayuda','De memoria'];
-let S,timer;
-function start(i){S={i,item:0,step:0,char:0,errors:0};scrollTo(0,0);practice()}
+function begin(o){S=Object.assign({item:0,step:0,char:0,errors:0},o);app.className='';scrollTo(0,0);practice()}
+const start=i=>begin({i,items:lessons[i].items});
+const startReview=keys=>{if(keys.length)begin({items:shuffle(keys),review:true,step:2})};
 const d=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
 const len=p=>p.slice(1).reduce((s,q,i)=>s+Math.hypot(q[0]-p[i][0],q[1]-p[i][1]),0);
 function resample(p,n=32){
@@ -216,9 +329,9 @@ function matches(user,target,step){
 }
 function practice(){
  theme();clearTimeout(timer);
- const l=lessons[S.i],key=l.items[S.item],m=info[key],word=label(key),chars=[...word],ch=chars[S.char];
+ const l=S,key=l.items[S.item],m=info[key],word=label(key),chars=[...word],ch=chars[S.char];
  const target=strokes(ch);let n=0,misses=0,pts=null,finished=false;
- app.innerHTML=`<header><button class="chip" id="x" aria-label="Salir">✕</button><div class="bars">${STEPS.map((_,k)=>`<i class="${k<=S.step?'on':''}"></i>`).join('')}</div><span>${S.item+1}/${l.items.length}</span></header>
+ app.innerHTML=`<header><button class="chip" id="x" aria-label="Salir">✕</button><div class="bars">${(S.review?l.items:STEPS).map((_,k)=>`<i class="${k<=(S.review?S.item:S.step)?'on':''}"></i>`).join('')}</div><span>${S.item+1}/${l.items.length}</span></header>
  <h2>${STEPS[S.step]}</h2>
  <div class="info"><div class="big">${S.step==2?'?':chars.map((c,k)=>chars.length>1&&k==S.char?`<u>${c}</u>`:c).join('')}</div><div><b>${m.rom}</b><span>${m.tip}</span></div><button class="chip" id="say" aria-label="Escuchar">🔊</button></div>
  <svg viewBox="0 0 100 100"><path d="M50 2V98M2 50H98" stroke="var(--line)" stroke-width=".5" stroke-dasharray="2 2"/><g id="g"></g><g id="ink"></g></svg>
@@ -233,7 +346,7 @@ function practice(){
   if(n<target.length&&(S.step<2||misses>=2)){
    const[x,y]=target[n][0];
    if(misses>=2)h+=path(target[n],'guide');
-   h+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--pink)"/><text x="${x}" y="${y+1.8}" font-size="5" text-anchor="middle" fill="#fff">${n+1}</text>`;
+   h+=`<circle cx="${x}" cy="${y}" r="4" fill="var(--red)"/><text x="${x}" y="${y+1.8}" font-size="5" text-anchor="middle" fill="#fff">${n+1}</text>`;
   }
   g.innerHTML=h;
  }
@@ -257,7 +370,7 @@ function practice(){
   $('#next').innerHTML='<button class="go" id="go">Continuar</button>';
   $('#go').onclick=advance;
  }
- $('#x').onclick=home;
+ $('#x').onclick=show;
  $('#say').onclick=()=>speak(m.say);
  $('#clr').onclick=()=>practice();
  $('#demo').onclick=()=>{
@@ -271,20 +384,34 @@ function practice(){
   })();
  };
 }
+function grade(key){
+ const c=st.cards[key];if(!c)return;
+ if(S.errors){c.box=0;c.due=day();c.failDay=day();c.fails+=S.errors;S.missed=(S.missed||0)+1}
+ else{c.box=Math.min(5,c.box+1);c.due=day([0,1,3,7,14,30][c.box])}
+ S.errors=0;save();
+}
+function end(html,next){
+ app.innerHTML=`<div class="center">${html}${next?'<button class="go" id="nx">Siguiente lección</button>':''}<button class="go" id="hm">Volver</button></div>`;
+ if(next)q1('#nx').onclick=()=>start(S.i+1);
+ q1('#hm').onclick=show;
+}
 function advance(){
- const l=lessons[S.i],chars=[...label(l.items[S.item])];
+ const chars=[...label(S.items[S.item])];
  if(++S.char<chars.length)return practice();
  S.char=0;
+ if(S.review){
+  grade(S.items[S.item]);
+  if(++S.item<S.items.length)return practice();
+  return end(`<h2>Repaso completado</h2><p>${S.items.length} tarjetas · ${S.missed||0} con errores</p>`);
+ }
  if(++S.step<3)return practice();
  S.step=0;
- if(++S.item<l.items.length)return practice();
- const total=l.items.length;
- const n=S.errors<=total?3:S.errors<=total*3?2:1;
- st.stars[S.i]=Math.max(n,st.stars[S.i]||0);save();
- const next=S.i+1<lessons.length&&unlocked(S.i+1);
- app.innerHTML=`<div class="center"><h2>Lección ${S.i+1} completada</h2><div class="star" style="font-size:56px">${'★'.repeat(n)+'☆'.repeat(3-n)}</div><p>Errores: ${S.errors}</p>${next?'<button class="go" id="nx">Siguiente lección</button>':''}<button class="go" id="hm">Ir al inicio</button></div>`;
- if(next)app.querySelector('#nx').onclick=()=>start(S.i+1);
- app.querySelector('#hm').onclick=home;
+ if(++S.item<S.items.length)return practice();
+ if(S.free)return end('<h2>Práctica completada</h2>');
+ const total=S.items.length,n=S.errors<=total?3:S.errors<=total*3?2:1;
+ st.stars[S.i]=Math.max(n,st.stars[S.i]||0);
+ S.items.forEach(k=>st.cards[k]=st.cards[k]||newCard());save();
+ end(`<h2>Lección ${S.i+1} completada</h2><div class="star" style="font-size:56px">${'★'.repeat(n)+'☆'.repeat(3-n)}</div><p>Errores: ${S.errors}</p>`,S.i+1<lessons.length&&unlocked(S.i+1));
 }
 home();
 if('serviceWorker'in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js');
